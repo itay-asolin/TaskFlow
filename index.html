@@ -6015,7 +6015,7 @@ let longPressFired = false;
       wrap.append(head);
       const allDayStrip = el("div","all-day-strip"); allDayStrip.append(el("div","all-day-label","כל היום"));
       days.forEach(d => { const dk = toDateKey(d); const cell = el("div","all-day-cell"); allCalItems(dk).events.filter(e => e.allDay || !e.time).forEach(ev => { const chip = el("button","all-day-chip",ev.title); chip.type = "button"; chip.style.setProperty("--event-color",ev.color || state.accent); chip.title = ev.title; chip.onclick = () => openEventModal(ev, dk); cell.append(chip); }); allDayStrip.append(cell); });
-      wrap.append(allDayStrip);
+      if (allDayStrip.querySelector(".all-day-chip")) wrap.append(allDayStrip);
 
       const grid = el("div","cal-week");
       const timeCol = el("div","cal-time-col");
@@ -6159,7 +6159,7 @@ let longPressFired = false;
       wrap.append(dayNavStrip);
       const allDayEvents = events.filter(e => e.allDay || !e.time);
       const allDayStrip = el("div","all-day-strip single"); allDayStrip.append(el("div","all-day-label","כל היום"));
-      const allDayCell = el("div","all-day-cell"); allDayEvents.forEach(ev => { const chip = el("button","all-day-chip",ev.title); chip.type = "button"; chip.style.setProperty("--event-color",ev.color || state.accent); chip.onclick = () => openEventModal(ev, dk); allDayCell.append(chip); }); allDayStrip.append(allDayCell); wrap.append(allDayStrip);
+      const allDayCell = el("div","all-day-cell"); allDayEvents.forEach(ev => { const chip = el("button","all-day-chip",ev.title); chip.type = "button"; chip.style.setProperty("--event-color",ev.color || state.accent); chip.onclick = () => openEventModal(ev, dk); allDayCell.append(chip); }); allDayStrip.append(allDayCell); if (allDayEvents.length) wrap.append(allDayStrip);
       const dayGrid = el("div","day-view");
       const timeCol = el("div","cal-time-col");
       for (let h=0; h<24; h++) timeCol.append(el("div","hour-label", h===0?"":String(h)+":00"));
